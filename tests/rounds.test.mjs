@@ -1,26 +1,23 @@
 import assert from 'node:assert/strict';
-import {makeRound, difficultyStep} from '../logic.mjs';
-for (const randomValue of [0, 0.5, 0.999999]) {
-  let previous;
-  for (let step = 0; step < 23; step++) {
-    const round = makeRound(() => randomValue, previous);
-    assert.equal(round.total, step % 11);
-    assert.equal(round.left + round.right, round.total);
-    assert.ok(round.left >= 0 && round.left <= 5);
-    assert.ok(round.right >= 0 && round.right <= 5);
-    previous = round.total;
-  }
+import {makeRound, difficultyPoints} from '../logic.mjs';
+for (const [level, low, high] of [[1,1,5],[2,4,7],[3,5,10]]) {
+ const totals = new Set();
+ for(let sample=0;sample<100;sample++)for(const split of [0,0.5,0.999999]){
+   let call=0;
+   const round=makeRound(()=>call++===0?sample/100:split,-1,level);
+   totals.add(round.total);
+   assert.ok(round.total>=low && round.total<=high);
+   assert.equal(round.left+round.right,round.total);
+   assert.ok(round.left>=0 && round.left<=5 && round.right>=0 && round.right<=5);
+   const next=makeRound(()=>sample/100,round.total,level);
+   assert.notEqual(next.total,round.total);
+   assert.ok(next.total>=low && next.total<=high);
+ }
+ assert.deepEqual([...totals],Array.from({length:high-low+1},(_,i)=>low+i));
 }
-assert.deepEqual(makeRound(() => 0, 3), {left:0, right:4, total:4});
-assert.deepEqual(makeRound(() => 0.999999, 3), {left:4, right:0, total:4});
-console.log('OK: ascending rounds, restart after 10, random splits within hand limits');
-
-assert.equal(difficultyStep(2999), 3);
-assert.equal(difficultyStep(3000), 2);
-assert.equal(difficultyStep(5999), 2);
-assert.equal(difficultyStep(6000), 1);
-assert.equal(difficultyStep(100, true), 1);
-assert.equal(makeRound(() => 0, 8, 3).total, 10);
-assert.equal(makeRound(() => 0, 10, 3).total, 0);
-assert.equal(makeRound(() => 0, 2, 3).total, 5);
-console.log('OK: timed difficulty, assistance, maximum and restart');
+assert.equal(difficultyPoints(2999),3);
+assert.equal(difficultyPoints(3000),2);
+assert.equal(difficultyPoints(5999),2);
+assert.equal(difficultyPoints(6000),1);
+assert.equal(difficultyPoints(100,true),0);
+console.log('OK: level ranges, every total reachable, random hand splits, no immediate repeats, timed progress');

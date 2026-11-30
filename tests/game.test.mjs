@@ -27,12 +27,12 @@ try {
   await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
   assert.match(elements.hands.innerHTML, /hand-photo mirrored/);
   assert.equal((elements.hands.innerHTML.match(/mirrored/g) || []).length, 1);
-  elements.answers.children[1].onclick();
+  elements.answers.children[0].onclick();
   assert.ok(elements.feedback.classes.has('retry'));
-  assert.equal(elements.round.textContent, 'Zadanie 1', 'Wrong answers must not advance');
+  assert.equal(elements.round.textContent, 'Poziom 1 · Zadanie 1', 'Wrong answers must not advance');
   timers.shift().fn();
   assert.ok(!elements.feedback.classes.has('retry'));
-  const correct = elements.answers.children[0];
+  const correct = elements.answers.children[1];
   correct.focus();
   correct.onclick();
   correct.onclick();
@@ -42,9 +42,9 @@ try {
   assert.equal(timers.length, 1, 'Repeated taps must not schedule extra rounds');
   assert.equal(timers[0].delay, 1600);
   assert.ok(elements.answers.children.every(button => button.disabled));
-  assert.equal(elements.round.textContent, 'Zadanie 1');
+  assert.equal(elements.round.textContent, 'Poziom 1 · Zadanie 1');
   timers[0].fn();
-  assert.equal(elements.round.textContent, 'Zadanie 2');
+  assert.equal(elements.round.textContent, 'Poziom 1 · Zadanie 2');
   assert.ok(elements.answers.children.every(button => !button.disabled));
   assert.ok(!elements.feedback.classes.has('success'));
   assert.equal(document.activeElement, elements.answers.firstElementChild);
@@ -56,7 +56,7 @@ try {
     elements.answers.children[total].onclick();
     assert.equal(elements.stars.textContent, `★ ${score}`);
     timers.at(-1).fn();
-    assert.equal(elements.round.textContent, `Zadanie ${score + 1}`);
+    assert.equal(elements.round.textContent, `Poziom 1 · Zadanie ${score + 1}`);
     assert.equal(elements.stars.textContent, `★ ${score}`);
   }
   console.log('OK: endless rounds and cumulative stars; retry, success, tap protection, automatic next round, keyboard focus');
