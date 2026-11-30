@@ -18,3 +18,5 @@ Pliki `index.html`, `game.js`, `logic.mjs` i `.nojekyll` oraz katalog `assets/` 
 
 W katalogu projektu uruchom `python3 -m http.server 8000`, następnie otwórz `http://localhost:8000`. Serwer jest potrzebny do ładowania modułów JavaScript.
 # matematyka
+
+Liczba palców rośnie od 0 do 10, z losowym podziałem między dłońmi. Poprawna odpowiedź w czasie poniżej 3 sekund zwiększa liczbę o 3, poniżej 6 sekund o 2, a wolniejsza o 1. Po błędzie lub podpowiedzi wzrost wynosi 1. Gra zawsze dochodzi do 10, a następnie zaczyna od 0.
