@@ -28,12 +28,17 @@ try {
   assert.match(elements.hands.innerHTML, /hand-photo mirrored/);
   assert.equal((elements.hands.innerHTML.match(/mirrored/g) || []).length, 1);
   elements.answers.children[1].onclick();
-  assert.equal(timers.length, 0, 'Wrong answers must not advance');
+  assert.ok(elements.feedback.classes.has('retry'));
+  assert.equal(elements.round.textContent, 'Zadanie 1', 'Wrong answers must not advance');
+  timers.shift().fn();
+  assert.ok(!elements.feedback.classes.has('retry'));
   const correct = elements.answers.children[0];
   correct.focus();
   correct.onclick();
   correct.onclick();
   assert.match(elements.feedback.textContent, /Dobrze!/);
+  assert.ok(elements.feedback.classes.has('success'));
+  assert.equal(elements.stars.textContent, '★ 1');
   assert.equal(timers.length, 1, 'Repeated taps must not schedule extra rounds');
   assert.equal(timers[0].delay, 1600);
   assert.ok(elements.answers.children.every(button => button.disabled));
@@ -43,7 +48,18 @@ try {
   assert.ok(elements.answers.children.every(button => !button.disabled));
   assert.ok(!elements.feedback.classes.has('success'));
   assert.equal(document.activeElement, elements.answers.firstElementChild);
-  console.log('OK: retry, success, tap protection, automatic next round, keyboard focus');
+  // Continue beyond several full cycles and five-star milestones.
+  for (let score = 2; score <= 30; score++) {
+    elements.hint.onclick();
+    const photos = [...elements.hands.innerHTML.matchAll(/hands\/(\d)\.jpg/g)];
+    const total = photos.reduce((sum, match) => sum + Number(match[1]), 0);
+    elements.answers.children[total].onclick();
+    assert.equal(elements.stars.textContent, `★ ${score}`);
+    timers.at(-1).fn();
+    assert.equal(elements.round.textContent, `Zadanie ${score + 1}`);
+    assert.equal(elements.stars.textContent, `★ ${score}`);
+  }
+  console.log('OK: endless rounds and cumulative stars; retry, success, tap protection, automatic next round, keyboard focus');
 } finally {
   globalThis.setTimeout = originalTimeout;
   Math.random = originalRandom;
