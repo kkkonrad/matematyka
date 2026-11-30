@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+
+class Element {
+  children = [];
+  disabled = false;
+  textContent = '';
+  classes = new Set();
+  classList = {add: name => this.classes.add(name), remove: name => this.classes.delete(name)};
+  setAttribute() {}
+  replaceChildren() {this.children = [];}
+  append(child) {this.children.push(child);}
+  get firstElementChild() {return this.children[0];}
+  focus() {document.activeElement = this;}
+}
+const elements = Object.fromEntries(['hands', 'round', 'feedback', 'hint', 'answers', 'stars'].map(id => [id, new Element()]));
+globalThis.document = {getElementById: id => elements[id], createElement: () => new Element(), activeElement: null};
+const timers = [];
+const originalTimeout = globalThis.setTimeout;
+const originalRandom = Math.random;
+globalThis.setTimeout = (fn, delay) => timers.push({fn, delay});
+Math.random = () => 0;
+try {
+  const source = (await readFile(new URL('../game.js', import.meta.url), 'utf8')).replace("'./logic.mjs'", JSON.stringify(pathToFileURL(new URL('../logic.mjs', import.meta.url).pathname).href));
+  await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+  elements.answers.children[1].onclick();
+  assert.equal(timers.length, 0, 'Wrong answers must not advance');
+  const correct = elements.answers.children[0];
+  correct.focus();
+  correct.onclick();
+  correct.onclick();
+  assert.match(elements.feedback.textContent, /Dobrze!/);
+  assert.equal(timers.length, 1, 'Repeated taps must not schedule extra rounds');
+  assert.equal(timers[0].delay, 1600);
+  assert.ok(elements.answers.children.every(button => button.disabled));
+  assert.equal(elements.round.textContent, 'Zadanie 1');
+  timers[0].fn();
+  assert.equal(elements.round.textContent, 'Zadanie 2');
+  assert.ok(elements.answers.children.every(button => !button.disabled));
+  assert.ok(!elements.feedback.classes.has('success'));
+  assert.equal(document.activeElement, elements.answers.firstElementChild);
+  console.log('OK: retry, success, tap protection, automatic next round, keyboard focus');
+} finally {
+  globalThis.setTimeout = originalTimeout;
+  Math.random = originalRandom;
+  delete globalThis.document;
+}
