@@ -45,6 +45,7 @@ try {
   correct.onclick();
   assert.match(elements.feedback.textContent, /Dobrze!/);
   assert.ok(elements.feedback.classes.has('success'));
+  assert.equal(elements.feedback.hidden, false);
   assert.equal(elements.stars.textContent, '★ 1');
   assert.equal(timers.length, 1, 'Repeated taps must not schedule extra rounds');
   assert.equal(timers[0].delay, 1600);
@@ -54,6 +55,8 @@ try {
   assert.equal(elements.round.textContent, 'Poziom 1 · Zadanie 2');
   assert.ok(elements.answers.children.every(button => !button.disabled));
   assert.ok(!elements.feedback.classes.has('success'));
+  assert.equal(elements.feedback.hidden, true);
+  assert.equal(elements.feedback.textContent, '');
   assert.equal(document.activeElement, elements.answers.firstElementChild);
   // Continue beyond several full cycles and five-star milestones.
   for (let score = 2; score <= 30; score++) {
@@ -64,6 +67,7 @@ try {
     timers.at(-1).fn();
     assert.equal(elements.round.textContent, `Poziom 1 · Zadanie ${score + 1}`);
     assert.equal(elements.stars.textContent, `★ ${score}`);
+    assert.equal(elements.feedback.hidden, true, 'Success message must disappear each round');
   }
   assert.deepEqual(elements.hands.children.flatMap(hand => hand.children).map(view => view.children[0]), images,
     'Image elements must remain mounted across every round and hint');
