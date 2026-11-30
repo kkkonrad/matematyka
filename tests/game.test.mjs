@@ -15,6 +15,7 @@ class Element {
   focus() {document.activeElement = this;}
 }
 const elements = Object.fromEntries(['hands', 'round', 'feedback', 'hint', 'answers', 'stars'].map(id => [id, new Element()]));
+globalThis.Image = class {};
 globalThis.document = {getElementById: id => elements[id], createElement: () => new Element(), activeElement: null};
 const timers = [];
 const originalTimeout = globalThis.setTimeout;
@@ -24,6 +25,8 @@ Math.random = () => 0;
 try {
   const source = (await readFile(new URL('../game.js', import.meta.url), 'utf8')).replace("'./logic.mjs'", JSON.stringify(pathToFileURL(new URL('../logic.mjs', import.meta.url).pathname).href));
   await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+  assert.match(elements.hands.innerHTML, /hand-photo mirrored/);
+  assert.equal((elements.hands.innerHTML.match(/mirrored/g) || []).length, 1);
   elements.answers.children[1].onclick();
   assert.equal(timers.length, 0, 'Wrong answers must not advance');
   const correct = elements.answers.children[0];
@@ -45,4 +48,5 @@ try {
   globalThis.setTimeout = originalTimeout;
   Math.random = originalRandom;
   delete globalThis.document;
+  delete globalThis.Image;
 }

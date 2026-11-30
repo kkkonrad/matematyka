@@ -1,0 +1,11 @@
+Photographs: Justinkunimune, Wikimedia Commons, CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+1.jpg–5.jpg:
+https://commons.wikimedia.org/wiki/File:Finger-counting_to_5_from_pointer.png
+
+0.jpg (closed fist, final panel):
+https://commons.wikimedia.org/wiki/File:Finger-counting_to_5_tucking_from_thumb.png
+
+Changes: split into individual panels, cropped to remove printed answers,
+resized and compressed. The second hand is mirrored in CSS.
