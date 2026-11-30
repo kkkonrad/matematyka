@@ -1,6 +1,6 @@
 # Wesołe paluszki
 
-Prosta gra po polsku: dziecko liczy wyprostowane palce na dwóch dłoniach i wybiera odpowiedź od 0 do 10. Poprawne odpowiedzi dają gwiazdki.
+Prosta gra po polsku: dziecko liczy wyprostowane palce na dwóch dłoniach i wybiera odpowiedź od 0 do 10. Są podpowiedzi i gwiazdki za poprawne odpowiedzi.
 
 Strona używa HTML, CSS i JavaScript. Nie wymaga instalowania zależności ani budowania.
 
@@ -19,6 +19,6 @@ Pliki `index.html`, `game.js`, `logic.mjs` i `.nojekyll` oraz katalog `assets/` 
 W katalogu projektu uruchom `python3 -m http.server 8000`, następnie otwórz `http://localhost:8000`. Serwer jest potrzebny do ładowania modułów JavaScript.
 # matematyka
 
-Zadania są losowe: poziom 1 obejmuje 1–5 palców, poziom 2: 4–7, poziom 3: 5–10. Podział między dłońmi również jest losowy. Awans wymaga 6 punktów nauki: odpowiedź poniżej 3 sekund daje 3, poniżej 6 sekund daje 2, wolniejsza daje 1. Błąd nie daje punktów awansu, ale poprawne rozwiązanie nadal daje gwiazdkę. Poziom 3 trwa bez końca.
+Zadania są losowe: poziom 1 obejmuje 1–5 palców, poziom 2: 4–7, poziom 3: 5–10. Podział między dłońmi również jest losowy. Awans wymaga 6 punktów nauki: odpowiedź poniżej 3 sekund daje 3, poniżej 6 sekund daje 2, wolniejsza daje 1. Błąd lub podpowiedź nie daje punktów awansu, ale poprawne rozwiązanie nadal daje gwiazdkę. Poziom 3 trwa bez końca.
 
 Gra nie ma końca. Każde poprawne rozwiązanie daje jedną gwiazdkę; licznik sumuje wszystkie gwiazdki w bieżącej rozgrywce i nie zeruje się po osiągnięciu 10 palców. Odświeżenie strony rozpoczyna nową rozgrywkę.
