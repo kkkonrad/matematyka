@@ -40,6 +40,10 @@ body{color:#65364f;background:#fff3f9}
 .feedback.retry::before{content:'💗';font-size:72px;line-height:1.1}
 @keyframes celebrate{from{opacity:0;transform:translate(-50%,-50%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.feedback.success,.feedback.retry{animation:none}}
+
+.hand-stack{display:grid}
+.hand-view{position:relative;grid-area:1 / 1}
+.finger-hint[hidden]{display:none}
 </style>
 <header><div class="brand"><span class="logo" aria-hidden="true">✋</span> Wesołe paluszki</div><div class="badge">Małe kroki, wielka nauka</div></header>
 <main><div class="eyebrow">POBAWMY SIĘ W LICZENIE</div><h1>Ile palców widzisz?</h1><p>Spójrz na dłonie. Policz paluszki i wybierz liczbę!</p><section class="game" aria-label="Gra w liczenie palców"><div class="topline"><span class="round" id="round">Zadanie 1</span><span class="stars" id="stars" aria-label="Zdobyte gwiazdki: 0">★ 0</span></div><div class="hands" id="hands" role="img" aria-label="Dwie dłonie z palcami do policzenia"></div><div class="prompt">Ile jest razem wyprostowanych palców?</div><div class="answers" id="answers" aria-label="Wybierz odpowiedź"></div><div class="feedback" id="feedback" role="status" aria-live="polite">Dasz radę! Licz powoli.</div><div><button class="hint" id="hint">☀ Potrzebuję podpowiedzi</button></div></section><div class="help"><span class="spark">✦</span> Bez pośpiechu. Każda próba to krok do przodu.</div></main><footer>Stworzone dla małych odkrywców · Liczymy od 0 do 10</footer>
