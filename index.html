@@ -1,27 +1,24 @@
 <!doctype html>
-<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>Wesołe paluszki · Policz i zgadnij</title>
+<html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#ffffff"><title>Wesołe paluszki · Policz i zgadnij</title>
 <style>
 *{box-sizing:border-box}
-html,body{width:100%;max-width:100%;margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:auto;background:#fff;color:#493841;font-family:system-ui,sans-serif}
+html,body{width:100%;max-width:100%;margin:0;height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#fff;color:#493841;font-family:system-ui,sans-serif}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 main{width:100%;min-width:0;height:100%;max-width:1100px;margin:auto;padding:8px 12px;text-align:center}
-.game{min-width:0;width:100%;grid-template-columns:minmax(0,1fr);position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}
+.game{min-width:0;width:100%;grid-template-columns:minmax(0,1fr);position:relative;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px;font-size:14px}
 .stars{font-size:24px;font-weight:800;color:#ae497e}
-.play-area{min-width:0;width:100%;padding-top:clamp(4px,2dvh,20px);min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:14px}
+.play-area{min-width:0;width:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .hands{min-width:0;display:flex;justify-content:center;gap:12px;width:100%;max-width:640px;height:clamp(100px,calc(100dvh - 260px),380px);min-height:0;flex:0 1 auto}
-.hand{flex:1 1 0;width:0;min-width:0;height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.hand{border:3px solid #ed9bc7;border-radius:20px;overflow:hidden;padding:5px;flex:1 1 0;width:0;min-width:0;height:100%;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .hand-view{min-width:0;width:100%;position:relative;grid-area:1 / 1;min-height:0;height:100%}
 .hand-photo{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;max-width:100%;user-select:none;-webkit-user-select:none}
 .mirrored{transform:scaleX(-1)}
 .answers{min-width:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;width:100%;max-width:600px;flex:none}
-button{font:inherit;touch-action:auto;-webkit-tap-highlight-color:transparent;cursor:pointer;min-height:48px}
-.answer{min-width:0;padding:2px;height:62px;width:100%;border:2px solid #e7d6df;border-radius:14px;background:white;color:#713d57;font-size:28px;font-weight:800}
+button{font:inherit;touch-action:none;-webkit-tap-highlight-color:transparent;cursor:pointer;min-height:48px}
+.answer{min-width:0;padding:2px;height:62px;width:100%;border:3px solid #ed9bc7;border-radius:14px;background:white;color:#713d57;font-size:28px;font-weight:800}
 .answer.correct{background:#fce0ef;border-color:#c8699b}.answer.wrong{background:#fff1e5;border-color:#daa87e}
 button:focus-visible{outline:3px solid #b14c80;outline-offset:3px}
-.hint{border:0;background:white;color:#81596d;font-size:14px;padding:8px 12px}
-.finger-hint{position:absolute;inset:auto 0 0;display:flex;justify-content:center;gap:6px;font-weight:800;color:#713d57}
-.finger-hint span{width:30px;line-height:30px;border-radius:50%;background:#fce0ef}
 .feedback{position:fixed;z-index:10;left:50%;top:50%;transform:translate(-50%,-50%);width:min(86vw,460px);margin:0;padding:24px;background:white;border:2px solid #e7d6df;border-radius:24px;font-size:20px;line-height:1.4;pointer-events:none}
 .feedback.success,.feedback.retry{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:clamp(26px,5vw,38px);font-weight:900;color:#973569;animation:celebrate .3s ease-out}
 .feedback.success::before{content:'🌟';font-size:84px;line-height:1.1}.feedback.retry::before{content:'💗';font-size:72px;line-height:1.1}
@@ -35,6 +32,6 @@ button:focus-visible{outline:3px solid #b14c80;outline-offset:3px}
 <div class="topline"><span id="round">Poziom 1 · Zadanie 1</span><span class="stars" id="stars" aria-label="Zdobyte gwiazdki: 0">★ 0</span></div>
 <div class="play-area"><div class="hands" id="hands" role="img" aria-label="Dwie dłonie z palcami do policzenia"></div><div class="answers" id="answers" aria-label="Wybierz liczbę palców"></div></div>
 <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
-<div><button class="hint" id="hint">Podpowiedź</button></div>
 </section></main>
+<script src="zoom.js"></script>
 <script type="module" src="game.js"></script></html>

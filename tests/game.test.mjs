@@ -16,7 +16,7 @@ class Element {
   get firstElementChild() {return this.children[0];}
   focus() {document.activeElement = this;}
 }
-const elements = Object.fromEntries(['hands', 'round', 'feedback', 'hint', 'answers', 'stars'].map(id => [id, new Element()]));
+const elements = Object.fromEntries(['hands', 'round', 'feedback', 'answers', 'stars'].map(id => [id, new Element()]));
 globalThis.Image = class {};
 globalThis.document = {getElementById: id => elements[id], createElement: () => new Element(), activeElement: null};
 const timers = [];
@@ -60,7 +60,8 @@ try {
   assert.equal(document.activeElement, elements.answers.firstElementChild);
   // Continue beyond several full cycles and five-star milestones.
   for (let score = 2; score <= 30; score++) {
-    elements.hint.onclick();
+    elements.answers.children[0].onclick();
+    timers.at(-1).fn();
     const total = activeTotal();
     elements.answers.children[total].onclick();
     assert.equal(elements.stars.textContent, `★ ${score}`);
@@ -70,7 +71,7 @@ try {
     assert.equal(elements.feedback.hidden, true, 'Success message must disappear each round');
   }
   assert.deepEqual(elements.hands.children.flatMap(hand => hand.children).map(view => view.children[0]), images,
-    'Image elements must remain mounted across every round and hint');
+    'Image elements must remain mounted across every round');
   assert.equal(views.filter(view => view.style.visibility === 'visible').length, 2);
   console.log('OK: persistent photos; endless rounds and cumulative stars; retry, success, tap protection, automatic next round, keyboard focus');
 } finally {
