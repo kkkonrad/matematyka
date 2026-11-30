@@ -12,7 +12,7 @@ Strona używa HTML, CSS i JavaScript. Nie wymaga instalowania zależności ani b
 4. Wybierz gałąź zawierającą pliki strony (zwykle `main`) oraz katalog **/ (root)**, następnie kliknij **Save**.
 5. Po zakończeniu publikacji GitHub pokaże adres strony w sekcji Pages.
 
-Pliki `index.html`, `game.js`, `logic.mjs` i `.nojekyll` muszą znajdować się w katalogu głównym repozytorium. Ścieżki są względne, więc strona działa także pod adresem projektu, np. `https://login.github.io/nazwa-repozytorium/`.
+Pliki `index.html`, `game.js`, `logic.mjs` i `.nojekyll` oraz katalog `assets/` muszą znajdować się w katalogu głównym repozytorium. Zdjęcia dłoni są zapisane lokalnie w `assets/hands/`; ich źródła i licencja CC0 są opisane w `assets/hands/SOURCES.txt`. Ścieżki są względne, więc strona działa także pod adresem projektu, np. `https://login.github.io/nazwa-repozytorium/`.
 
 ## Podgląd lokalny
 

@@ -15,6 +15,7 @@ class Element {
   focus() {document.activeElement = this;}
 }
 const elements = Object.fromEntries(['hands', 'round', 'feedback', 'hint', 'answers', 'stars'].map(id => [id, new Element()]));
+globalThis.Image = class {};
 globalThis.document = {getElementById: id => elements[id], createElement: () => new Element(), activeElement: null};
 const timers = [];
 const originalTimeout = globalThis.setTimeout;
@@ -45,4 +46,5 @@ try {
   globalThis.setTimeout = originalTimeout;
   Math.random = originalRandom;
   delete globalThis.document;
+  delete globalThis.Image;
 }

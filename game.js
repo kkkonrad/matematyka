@@ -1,7 +1,8 @@
-import {makeRound, handSvg} from './logic.mjs';
+import {makeRound, handPhoto} from './logic.mjs';
 const $ = id => document.getElementById(id);
+for(let count=0;count<=5;count++){const image = new Image();image.src=`assets/hands/${count}.jpg`;}
 let round, number = 0, score = 0, solved = false;
-function draw(hint = false){$('hands').innerHTML=handSvg(round.left,false,hint)+handSvg(round.right,true,hint);}
+function draw(hint = false){$('hands').innerHTML=handPhoto(round.left,false,hint)+handPhoto(round.right,true,hint);}
 function start(){round=makeRound(Math.random,round?.total);number++;solved=false;$('feedback').classList.remove('success');$('round').textContent=`Zadanie ${number}`;$('feedback').textContent='Dasz radę! Licz powoli.';$('hint').disabled=false;draw();$('answers').replaceChildren();for(let i=0;i<=10;i++){const button=document.createElement('button');button.className='answer';button.textContent=i;button.setAttribute('aria-label',`${i} palców`);button.onclick=()=>answer(i,button);$('answers').append(button);}}
 function answer(value,button){if(solved)return;if(value!==round.total){button.classList.add('wrong');$('feedback').textContent='Spróbuj jeszcze raz. Policz tylko proste paluszki.';return;}solved=true;score++;button.classList.add('correct');$('feedback').textContent=`Dobrze! To ${round.total}. Brawo!`; $('feedback').classList.add('success');$('stars').textContent='★'.repeat(score%5||5)+'☆'.repeat(5-(score%5||5));$('stars').setAttribute('aria-label',`Zdobyte gwiazdki: ${score}`);for(const b of $('answers').children)b.disabled=true;$('hint').disabled=true;setTimeout(() => {const keyboardFocus = document.activeElement === button; start(); if(keyboardFocus) $('answers').firstElementChild.focus({preventScroll:true});}, 1600);}
 $('hint').onclick=()=>{draw(true);$('feedback').textContent=round.total===0?'Wszystkie paluszki są zgięte. Nie ma żadnego prostego.':'Policz proste paluszki na jednej dłoni, potem na drugiej. Dodaj je do siebie.';};start();
