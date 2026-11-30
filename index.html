@@ -41,6 +41,7 @@ body{color:#65364f;background:#fff3f9}
 @keyframes celebrate{from{opacity:0;transform:translate(-50%,-50%) scale(.8)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(prefers-reduced-motion:reduce){.feedback.success,.feedback.retry{animation:none}}
 
+.play-area{display:contents}
 .hand-stack{display:grid}
 .hand-view{position:relative;grid-area:1 / 1}
 .finger-hint[hidden]{display:none}
@@ -58,22 +59,24 @@ button{touch-action:pan-x pan-y}
   .eyebrow,.help,footer{display:none}
   h1{flex:none;font-size:30px;margin:0;line-height:1.2}
   main>p{flex:none;font-size:16px;margin:2px 0 6px}
-  .game{flex:1;min-height:0;margin:0;padding:10px 16px 4px;border-radius:22px;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:6px}
-  .hands{width:100%;height:100%;min-height:0;margin:0 auto;gap:16px}
+  .game{flex:1;min-height:0;margin:0;padding:10px 16px 4px;border-radius:22px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
+  .play-area{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:0}
+  .hands{width:100%;height:clamp(120px,calc(100dvh - 390px),340px);flex:0 1 auto;min-height:0;margin:0 auto;gap:16px}
   .hand,.hand-view{height:100%;min-height:0}
   .hand-photo{height:100%;max-height:none;object-fit:contain}
-  .prompt{margin:0;font-size:16px}
-  .answers{width:100%;margin:0 auto;gap:8px}
+  .prompt{flex:none;margin:0;font-size:16px}
+  .answers{flex:none;width:100%;margin:0 auto;gap:8px}
   .answer{height:56px;font-size:27px}
   .hint{padding:6px 12px;min-height:44px}
   .feedback:not(.success):not(.retry){position:absolute;left:12px;right:12px;bottom:52px;min-height:0;margin:0;background:#fff3f9;border:1px solid #efc3da;font-size:16px;pointer-events:none}
   button{touch-action:none}
 }
 @media(min-width:601px) and (min-height:500px) and (pointer:coarse) and (orientation:landscape){
+  .hands{height:clamp(120px,calc(100dvh - 310px),340px)}
   .answers{max-width:none;grid-template-columns:repeat(11,minmax(0,1fr))}
 }
 </style>
 <header><div class="brand"><span class="logo" aria-hidden="true">✋</span> Wesołe paluszki</div><div class="badge">Małe kroki, wielka nauka</div></header>
-<main><div class="eyebrow">POBAWMY SIĘ W LICZENIE</div><h1>Ile palców widzisz?</h1><p>Spójrz na dłonie. Policz paluszki i wybierz liczbę!</p><section class="game" aria-label="Gra w liczenie palców"><div class="topline"><span class="round" id="round">Zadanie 1</span><span class="stars" id="stars" aria-label="Zdobyte gwiazdki: 0">★ 0</span></div><div class="hands" id="hands" role="img" aria-label="Dwie dłonie z palcami do policzenia"></div><div class="prompt">Ile jest razem wyprostowanych palców?</div><div class="answers" id="answers" aria-label="Wybierz odpowiedź"></div><div class="feedback" id="feedback" role="status" aria-live="polite">Dasz radę! Licz powoli.</div><div><button class="hint" id="hint">☀ Potrzebuję podpowiedzi</button></div></section><div class="help"><span class="spark">✦</span> Bez pośpiechu. Każda próba to krok do przodu.</div></main><footer>Stworzone dla małych odkrywców · Liczymy od 0 do 10</footer>
+<main><div class="eyebrow">POBAWMY SIĘ W LICZENIE</div><h1>Ile palców widzisz?</h1><p>Spójrz na dłonie. Policz paluszki i wybierz liczbę!</p><section class="game" aria-label="Gra w liczenie palców"><div class="topline"><span class="round" id="round">Zadanie 1</span><span class="stars" id="stars" aria-label="Zdobyte gwiazdki: 0">★ 0</span></div><div class="play-area"><div class="hands" id="hands" role="img" aria-label="Dwie dłonie z palcami do policzenia"></div><div class="prompt">Ile jest razem wyprostowanych palców?</div><div class="answers" id="answers" aria-label="Wybierz odpowiedź"></div></div><div class="feedback" id="feedback" role="status" aria-live="polite">Dasz radę! Licz powoli.</div><div><button class="hint" id="hint">☀ Potrzebuję podpowiedzi</button></div></section><div class="help"><span class="spark">✦</span> Bez pośpiechu. Każda próba to krok do przodu.</div></main><footer>Stworzone dla małych odkrywców · Liczymy od 0 do 10</footer>
 <script src="zoom.js"></script>
 <script type="module" src="game.js"></script></html>
