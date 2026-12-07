@@ -34,3 +34,5 @@ Liczba palców nie powtarza się z żadnego z trzech ostatnich zadań. Historia 
 `pary.html` to druga gra, dostosowana do ekranu iPada. Plansza 10 × 10 zawiera liczby 1–9 ułożone losowo z 50 par dających 10. Wybierz dwa pola: poprawna para znika, a pozostałe liczby w tych kolumnach przesuwają się do góry. Błędna para zostaje. Gra kończy się po usunięciu wszystkich liczb; „Jeszcze raz” losuje nową planszę. Do publikacji prześlij także `pary.js` i `pary-logic.mjs`.
 
 Trafiona para znika z krótką animacją. W czasie animacji kolejne wybory są zablokowane; ustawienie ograniczenia ruchu wyłącza efekt.
+
+Na początkowej planszy jednakowe cyfry nie sąsiadują w pionie ani poziomie. Po przesunięciu klocków mogą się zetknąć.

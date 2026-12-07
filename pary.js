@@ -1,4 +1,4 @@
-import {createBoard,removePair} from './pary-logic.mjs?v=1796668982271';
+import {createBoard,removePair} from './pary-logic.mjs?v=1796670032496';
 const $=id=>document.getElementById(id);
 let board, selected=null, pairs=0, animating=false;
 const buttons=Array.from({length:100},(_,index)=>{

@@ -33,3 +33,17 @@ const invalid=Array(100).fill(1);
 assert.equal(removePair(invalid,0,1),null);
 assert.deepEqual(invalid,Array(100).fill(1));
 console.log('OK: 100 cells, valid pairs, invalid selections, upward compaction, complete 50-pair games');
+
+for(let sample=0;sample<200;sample++){
+ const board=createBoard();
+ for(let i=0;i<100;i++){
+  if(i%10!==9)assert.notEqual(board[i],board[i+1]);
+  if(i<90)assert.notEqual(board[i],board[i+10]);
+ }
+ for(let n=1;n<=9;n++){
+  const count=board.filter(value=>value===n).length;
+  if(n===5)assert.equal(count%2,0);
+  else assert.equal(count,board.filter(value=>value===10-n).length);
+ }
+}
+console.log('OK: 200 initial boards without equal horizontal or vertical neighbors, preserving all pairs');
