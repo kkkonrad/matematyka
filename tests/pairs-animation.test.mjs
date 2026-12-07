@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 const pending=[];
+const frames=[];
 class Element {
  children=[];
  append(child){this.children.push(child);}
  setAttribute(){}
  focus(){}
  addEventListener(){}
- animate(){return {finished:new Promise(resolve=>pending.push(resolve))};}
+ getBoundingClientRect(){return {top:Math.floor(elements.board.children.indexOf(this)/10)*50};}
+ animate(keyframes){frames.push(keyframes);return {finished:new Promise(resolve=>pending.push(resolve)),cancel(){}};}
  getAnimations(){return [{cancel(){}}];}
 }
 const elements=Object.fromEntries(['board','score','message','again','win'].map(id=>[id,new Element()]));
@@ -24,7 +26,14 @@ try{
  assert.equal(elements.score.textContent,'★ 0 / 50');
  await buttons[3].onclick();
  assert.equal(pending.length,2,'Taps during animation must be ignored');
- pending.forEach(resolve=>resolve());
+ pending.splice(0).forEach(resolve=>resolve());
+ await new Promise(resolve=>setImmediate(resolve));
+ assert.ok(pending.length>0,'Remaining tiles should animate upward');
+ assert.ok(frames.slice(2).every(frame=>/^translateY\([1-9]/.test(frame[0].transform)));
+ const animationCount=frames.length;
+ await buttons[3].onclick();
+ assert.equal(frames.length,animationCount,'Input remains locked during upward movement');
+ pending.splice(0).forEach(resolve=>resolve());
  await removing;
  assert.equal(elements.score.textContent,'★ 1 / 50');
  assert.equal(buttons.filter(b=>b.disabled).length,2);

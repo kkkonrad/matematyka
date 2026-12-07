@@ -28,16 +28,40 @@ async function choose(index){
   if(next){
     $('message').textContent=`Brawo! ${board[first]} + ${board[index]} = 10!`;
     animating=true;
+    const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animations=[];
     try {
-      await Promise.all([first,index].map(position=>buttons[position].animate(
+      for(const position of [first,index]) animations.push(buttons[position].animate(
         [{transform:'scale(1)',opacity:1,background:'#f8c7e6'},
          {transform:'scale(1.12)',opacity:1,offset:0.25},
          {transform:'scale(0.1)',opacity:0}],
-        {duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 360,easing:'ease-in',fill:'forwards'}
-      ).finished));
-    } finally {
-      for(const position of [first,index]) for(const animation of buttons[position].getAnimations()) animation.cancel();
+        {duration:reducedMotion ? 0 : 800,easing:'ease-in',fill:'forwards'}
+      ));
+      await Promise.all(animations.map(animation=>animation.finished));
+      const moves=[];
+      for(let column=0;column<10;column++){
+        let destination=column;
+        for(let source=column;source<100;source+=10){
+          if(board[source]===null || source===first || source===index)continue;
+          if(source!==destination) moves.push({destination,top:buttons[source].getBoundingClientRect().top});
+          destination+=10;
+        }
+      }
+      animations.forEach(animation=>animation.cancel());
+      animations.length=0;
       board=next;pairs++;
+      render();
+      for(const {destination,top} of moves){
+        const button=buttons[destination];
+        const offset=top-button.getBoundingClientRect().top;
+        animations.push(button.animate(
+          [{transform:`translateY(${offset}px)`},{transform:'translateY(0)'}],
+          {duration:reducedMotion ? 0 : 500,easing:'ease-out'}
+        ));
+      }
+      await Promise.all(animations.map(animation=>animation.finished));
+    } finally {
+      animations.forEach(animation=>animation.cancel());
       animating=false;
     }
   }else $('message').textContent=`${board[first]} + ${board[index]} = ${board[first]+board[index]}. Spróbuj innej pary!`;
