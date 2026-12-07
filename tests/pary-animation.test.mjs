@@ -13,7 +13,7 @@ class Element {
  getAnimations(){return [{cancel(){}}];}
 }
 const elements=Object.fromEntries(['board','score','message','again','win'].map(id=>[id,new Element()]));
-const source=(await readFile(new URL('../pairs.js',import.meta.url),'utf8')).replace("'./pairs-logic.mjs'",JSON.stringify(new URL('../pairs-logic.mjs',import.meta.url).href));
+const source=(await readFile(new URL('../pary.js',import.meta.url),'utf8')).replace(/'\.\/pary-logic\.mjs(?:\?v=\d+)?'/,JSON.stringify(new URL('../pary-logic.mjs',import.meta.url).href));
 globalThis.document={getElementById:id=>elements[id],createElement:()=>new Element()};
 globalThis.window={matchMedia:()=>({matches:false})};
 try{

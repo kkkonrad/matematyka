@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createBoard,removePair} from '../pairs-logic.mjs';
+import {createBoard,removePair} from '../pary-logic.mjs';
 for(const random of [()=>0,()=>0.99999,Math.random]){
  let board=createBoard(random);
  assert.equal(board.length,100);
