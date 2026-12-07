@@ -21,4 +21,14 @@ W katalogu projektu uruchom `python3 -m http.server 8000`, następnie otwórz `h
 
 Zadania są losowe: poziom 1 obejmuje 1–5 palców, poziom 2: 4–7, poziom 3: 5–10. Podział między dłońmi również jest losowy. Awans wymaga 6 punktów nauki: odpowiedź poniżej 3 sekund daje 3, poniżej 6 sekund daje 2, wolniejsza daje 1. Błąd lub podpowiedź nie daje punktów awansu, ale poprawne rozwiązanie nadal daje gwiazdkę. Poziom 3 trwa bez końca.
 
-Gra nie ma końca. Każde poprawne rozwiązanie daje jedną gwiazdkę; licznik sumuje wszystkie gwiazdki w bieżącej rozgrywce i nie zeruje się po osiągnięciu 10 palców. Odświeżenie strony rozpoczyna nową rozgrywkę.
+Gra trwa do zdobycia 100 gwiazdek. Każde poprawne rozwiązanie daje jedną gwiazdkę; licznik sumuje wszystkie gwiazdki w bieżącej rozgrywce i nie zeruje się po osiągnięciu 10 palców. Odświeżenie strony rozpoczyna nową rozgrywkę.
+
+Po zdobyciu 100 gwiazdek pojawiają się fajerwerki i gratulacje. Przycisk „Jeszcze raz” zeruje gwiazdki i rozpoczyna grę od poziomu 1.
+
+Na poziomie 3 co trzecie zadanie pochodzi losowo z poziomu 1 (1–5) albo 2 (4–7). Pozostałe zadania mają zakres 5–10. Licznik tych zadań zaczyna się przy wejściu na poziom 3 i zeruje przy restarcie gry.
+
+Liczba palców nie powtarza się z żadnego z trzech ostatnich zadań. Historia jest zachowana przy zmianie poziomu i zerowana przy rozpoczęciu nowej gry.
+
+## Pary do 10
+
+`pairs.html` to druga gra, dostosowana do ekranu iPada. Plansza 10 × 10 zawiera liczby 1–9 ułożone losowo z 50 par dających 10. Wybierz dwa pola: poprawna para znika, a pozostałe liczby w tych kolumnach przesuwają się do góry. Błędna para zostaje. Gra kończy się po usunięciu wszystkich liczb; „Jeszcze raz” losuje nową planszę. Do publikacji prześlij także `pairs.js` i `pairs-logic.mjs`.

@@ -5,6 +5,9 @@ import {pathToFileURL} from 'node:url';
 class Element {
   children = [];
   style = {};
+  addEventListener() {}
+  showModal(){this.open=true;}
+  close(){this.open=false;}
   decode() {return Promise.resolve();}
   disabled = false;
   textContent = '';
@@ -16,7 +19,7 @@ class Element {
   get firstElementChild() {return this.children[0];}
   focus() {document.activeElement = this;}
 }
-const elements = Object.fromEntries(['hands', 'round', 'feedback', 'hint', 'answers', 'stars'].map(id => [id, new Element()]));
+const elements = Object.fromEntries(['hands', 'round', 'feedback', 'hint', 'answers', 'stars', 'celebration', 'restart'].map(id => [id, new Element()]));
 globalThis.Image = class {};
 globalThis.document = {getElementById: id => elements[id], createElement: () => new Element(), activeElement: null};
 const timers = [];
@@ -72,7 +75,22 @@ try {
   assert.deepEqual(elements.hands.children.flatMap(hand => hand.children).map(view => view.children[0]), images,
     'Image elements must remain mounted across every round and hint');
   assert.equal(views.filter(view => view.style.visibility === 'visible').length, 2);
-  console.log('OK: persistent photos; endless rounds and cumulative stars; retry, success, tap protection, automatic next round, keyboard focus');
+  for(let score=31;score<=100;score++){
+    elements.hint.onclick();
+    const timerCount=timers.length;
+    elements.answers.children[activeTotal()].onclick();
+    assert.equal(elements.stars.textContent, `★ ${score}`);
+    if(score<100) timers.at(-1).fn();
+    else assert.equal(timers.length,timerCount,'No next round after 100 stars');
+  }
+  assert.equal(elements.celebration.open,true);
+  assert.equal(document.activeElement,elements.restart);
+  elements.restart.onclick();
+  assert.equal(elements.celebration.open,false);
+  assert.equal(elements.stars.textContent,'★ 0');
+  assert.equal(elements.round.textContent,'Poziom 1 · Zadanie 1');
+  assert.ok(elements.answers.children.every(button=>!button.disabled));
+  console.log('OK: 100-star celebration and restart; persistent photos; endless rounds and cumulative stars; retry, success, tap protection, automatic next round, keyboard focus');
 } finally {
   globalThis.setTimeout = originalTimeout;
   Math.random = originalRandom;

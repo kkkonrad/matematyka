@@ -100,8 +100,22 @@ button{touch-action:pan-x pan-y}
 @media(max-width:600px){.answer{height:60px;font-size:28px}.prompt{padding-top:12px;padding-bottom:8px}}
 
 @media(max-width:600px){main{padding:0 24px 24px}}
+
+#celebration{border:3px solid #ed9bc7;border-radius:32px;background:#fff3f9;color:#913c6c;padding:32px 24px;text-align:center;width:min(90vw,520px);max-height:90dvh;overflow:auto}
+#celebration::backdrop{background:#71335099}
+#celebration h2{font-size:clamp(30px,6vw,48px);margin:12px 0}
+#celebration p{color:#913c6c;font-size:22px;font-weight:800}
+#restart{margin-top:24px;padding:16px 32px;background:#c94f94;border:0;border-radius:18px;color:white;font-weight:900;font-size:24px;min-height:64px}
+.fireworks{height:150px;position:relative;overflow:hidden;pointer-events:none}
+.fireworks span{position:absolute;left:var(--x);top:50%;width:8px;height:8px;border-radius:50%;background:#ed9bc7;color:var(--color);box-shadow:0 -46px,33px -33px,46px 0,33px 33px,0 46px,-33px 33px,-46px 0,-33px -33px;animation:firework 1.8s ease-out var(--delay) 3 both}
+@keyframes firework{0%{opacity:0;transform:scale(.15)}20%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
+@media(prefers-reduced-motion:reduce){.fireworks span{animation:none;opacity:1;transform:scale(.8)}}
 </style>
-<header><div class="brand"><span class="logo" aria-hidden="true">✋</span> Wesołe paluszki</div><div class="badge">Małe kroki, wielka nauka</div></header>
+<header><div class="brand"><span class="logo" aria-hidden="true">✋</span> Wesołe paluszki</div><a class="badge" href="pairs.html">Graj w pary do 10</a></header>
 <main><div class="eyebrow">POBAWMY SIĘ W LICZENIE</div><section class="game" aria-label="Gra w liczenie palców"><div class="topline"><span class="round" id="round">Zadanie 1</span><span class="stars" id="stars" aria-label="Zdobyte gwiazdki: 0">★ 0</span></div><div class="play-area"><div class="hands" id="hands" role="img" aria-label="Dwie dłonie z palcami do policzenia"></div><div class="prompt">Ile jest razem wyprostowanych palców?</div><div class="answers" id="answers" aria-label="Wybierz odpowiedź"></div></div><div class="feedback" id="feedback" role="status" aria-live="polite">Dasz radę! Licz powoli.</div><div><button class="hint" id="hint">☀ Potrzebuję podpowiedzi</button></div></section><div class="help"><span class="spark">✦</span> Bez pośpiechu. Każda próba to krok do przodu.</div></main><footer>Stworzone dla małych odkrywców · Liczymy od 0 do 10</footer>
+<dialog id="celebration" aria-labelledby="congratulations" aria-describedby="celebration-text">
+<div class="fireworks" aria-hidden="true"><span style="--x:20%;--color:#e86aa8;--delay:0s"></span><span style="--x:50%;--color:#e8b547;--delay:.4s"></span><span style="--x:80%;--color:#a877d9;--delay:.8s"></span></div>
+<h2 id="congratulations">Gratulacje! 🎉</h2><p id="celebration-text">Masz już 100 gwiazdek!<br>Wspaniale liczysz!</p><button id="restart">Jeszcze raz</button>
+</dialog>
 <script src="zoom.js"></script>
 <script type="module" src="game.js"></script></html>
